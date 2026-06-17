@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wardrobe Guide — How to Choose the Right Wardrobe</title>
+  <meta name="description" content="A practical, no-nonsense guide to choosing a wardrobe. Covers size, interior layout, door styles, materials, and trusted suppliers." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --linen:    #F8F5F0;
+      --card:     #EDE8E0;
+      --walnut:   #8B5E3C;
+      --walnut-l: #B5845A;
+      --sage:     #7A8C6E;
+      --charcoal: #1C1C1C;
+      --mid:      #5A5A5A;
+      --rule:     #D6CEC3;
+      --white:    #FFFFFF;
+
+      --display: 'Playfair Display', Georgia, serif;
+      --body:    'Inter', system-ui, sans-serif;
+      --mono:    'Fira Mono', monospace;
+
+      --max: 860px;
+      --gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--linen);
+      color: var(--charcoal);
+      font-family: var(--body);
+      font-size: clamp(15px, 1.6vw, 17px);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Typography ────────────────────────────────────────────── */
+    h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.25; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 0.5em; }
+    h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.4em; }
+    p  { margin-bottom: 1em; }
+    p:last-child { margin-bottom: 0; }
+    a  { color: var(--walnut); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: var(--walnut-l); }
+    strong { font-weight: 600; }
+    em { font-style: italic; }
+
+    /* ─── Layout helpers ────────────────────────────────────────── */
+    .wrap {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: clamp(1.2rem, 5vw, 2.5rem);
+    }
+
+    section { padding-block: var(--gap); }
+    section + section { border-top: 1px solid var(--rule); }
+
+    /* ─── HERO ──────────────────────────────────────────────────── */
+    .hero {
+      background: var(--charcoal);
+      color: var(--linen);
+      padding-block: clamp(3rem, 8vw, 6rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 59px,
+          rgba(255,255,255,0.03) 59px,
+          rgba(255,255,255,0.03) 60px
+        );
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--walnut-l);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      color: var(--white);
+      max-width: 680px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 em {
+      color: var(--walnut-l);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: #C5B9A8;
+      max-width: 560px;
+      line-height: 1.65;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ─── Decision strip (signature element) ─────────────────────── */
+    .decision-strip {
+      background: var(--white);
+      border-top: 3px solid var(--walnut);
+      padding-block: 0;
+      overflow-x: auto;
+    }
+
+    .decision-strip-inner {
+      display: flex;
+      max-width: var(--max);
+      margin-inline: auto;
+    }
+
+    .decision-item {
+      flex: 1 0 140px;
+      padding: 1.1rem 1rem;
+      text-decoration: none;
+      color: var(--charcoal);
+      border-right: 1px solid var(--rule);
+      transition: background 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .decision-item:last-child { border-right: none; }
+    .decision-item:hover { background: var(--card); }
+
+    .decision-item-num {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--walnut);
+      letter-spacing: 0.08em;
+    }
+    .decision-item-label {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .decision-item-hint {
+      font-size: 0.72rem;
+      color: var(--mid);
+    }
+
+    /* ─── Intro ─────────────────────────────────────────────────── */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 600px) { .intro-grid { grid-template-columns: 1fr; } }
+
+    .intro-card {
+      background: var(--card);
+      border-radius: 6px;
+      padding: 1.4rem 1.5rem;
+    }
+    .intro-card-icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+
+    /* ─── Content sections ──────────────────────────────────────── */
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--walnut);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ─── Decision callout box ──────────────────────────────────── */
+    .decision-box {
+      border-left: 3px solid var(--walnut);
+      background: var(--card);
+      padding: 1.2rem 1.5rem;
+      border-radius: 0 6px 6px 0;
+      margin-block: 1.5rem;
+    }
+    .decision-box h3 {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--walnut);
+      margin-bottom: 0.7rem;
+    }
+    .decision-box ul { list-style: none; padding: 0; }
+    .decision-box ul li {
+      padding: 0.3rem 0;
+      padding-left: 1.1rem;
+      position: relative;
+      font-size: 0.92rem;
+    }
+    .decision-box ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--walnut-l);
+      font-size: 0.85rem;
+    }
+
+    /* ─── Spec table ────────────────────────────────────────────── */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-block: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .spec-table th {
+      background: var(--charcoal);
+      color: var(--linen);
+      text-align: left;
+      padding: 0.6rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      font-weight: 400;
+    }
+    .spec-table td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .spec-table tr:nth-child(even) td { background: var(--card); }
+
+    /* ─── Two-column prose layout ───────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* ─── Supplier cards ────────────────────────────────────────── */
+    .supplier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .supplier-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 1.3rem 1.4rem;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .supplier-card:hover {
+      border-color: var(--walnut-l);
+      box-shadow: 0 2px 12px rgba(139,94,60,0.1);
+    }
+
+    .supplier-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--card);
+      color: var(--mid);
+      border-radius: 3px;
+      padding: 0.15rem 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+    .supplier-card h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+    .supplier-card p { font-size: 0.85rem; color: var(--mid); margin-bottom: 0.7rem; }
+    .supplier-card a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--walnut);
+      border: 1px solid var(--walnut);
+      padding: 0.25rem 0.7rem;
+      border-radius: 4px;
+      display: inline-block;
+      transition: background 0.15s, color 0.15s;
+    }
+    .supplier-card a:hover { background: var(--walnut); color: var(--white); }
+
+    /* ─── Checklist ─────────────────────────────────────────────── */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin-top: 1rem;
+    }
+    .checklist li {
+      display: flex;
+      gap: 0.7rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.93rem;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check-icon { color: var(--sage); font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+
+    /* ─── Tip block ─────────────────────────────────────────────── */
+    .tip {
+      background: linear-gradient(135deg, #EEF1EB 0%, #E8EADE 100%);
+      border-radius: 6px;
+      padding: 1.1rem 1.4rem;
+      margin-block: 1.4rem;
+      font-size: 0.9rem;
+    }
+    .tip strong { color: var(--sage); }
+
+    /* ─── Price range pill ──────────────────────────────────────── */
+    .price-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: var(--charcoal);
+      color: var(--walnut-l);
+      border-radius: 4px;
+      padding: 0.15rem 0.5rem;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+
+    /* ─── Footer ────────────────────────────────────────────────── */
+    footer {
+      background: var(--charcoal);
+      color: #9A8E82;
+      padding-block: 2.5rem;
+      font-size: 0.83rem;
+    }
+    footer a { color: var(--walnut-l); }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ─── Scroll reveal ─────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ─── Sticky nav ────────────────────────────────────────────── */
+    .decision-strip.sticky { position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    /* ─── Back to top ───────────────────────────────────────────── */
+    .back-top {
+      display: inline-block;
+      margin-top: 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--walnut-l);
+      text-decoration: none;
+    }
+    .back-top:hover { color: var(--white); }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="hero-eyebrow">The Complete Buyer's Guide</p>
+    <h1>How to choose the <em>right</em> wardrobe</h1>
+    <p class="hero-sub">A wardrobe is one of the few pieces of furniture you interact with every single day. Getting it wrong is expensive and annoying. This guide walks you through every decision — in the order that matters.</p>
+  </div>
+</header>
+
+<!-- ═════════════════════════════ DECISION STRIP ══════════════════════════════ -->
+<nav class="decision-strip sticky" aria-label="Key decisions">
+  <div class="decision-strip-inner">
+    <a class="decision-item" href="#space">
+      <span class="decision-item-num">01</span>
+      <span class="decision-item-label">Space & Dimensions</span>
+      <span class="decision-item-hint">Measure first</span>
+    </a>
+    <a class="decision-item" href="#type">
+      <span class="decision-item-num">02</span>
+      <span class="decision-item-label">Type & Doors</span>
+      <span class="decision-item-hint">Freestanding or built-in?</span>
+    </a>
+    <a class="decision-item" href="#interior">
+      <span class="decision-item-num">03</span>
+      <span class="decision-item-label">Interior Layout</span>
+      <span class="decision-item-hint">Rails, shelves, drawers</span>
+    </a>
+    <a class="decision-item" href="#material">
+      <span class="decision-item-num">04</span>
+      <span class="decision-item-label">Material & Finish</span>
+      <span class="decision-item-hint">What it's made of</span>
+    </a>
+    <a class="decision-item" href="#budget">
+      <span class="decision-item-num">05</span>
+      <span class="decision-item-label">Budget</span>
+      <span class="decision-item-hint">Where to spend</span>
+    </a>
+    <a class="decision-item" href="#suppliers">
+      <span class="decision-item-num">06</span>
+      <span class="decision-item-label">Suppliers</span>
+      <span class="decision-item-hint">Where to buy</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ═════════════════════════════════ INTRO ═══════════════════════════════════ -->
+<section id="intro">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">Before you start</p>
+    <h2>The four things that shape every decision</h2>
+    <p>Before you open a single product page, you need answers to these four questions. They narrow the entire market down to the wardrobes that will actually work for your situation.</p>
+
+    <div class="intro-grid">
+      <div class="intro-card">
+        <div class="intro-card-icon">📐</div>
+        <h3>How much space do you have?</h3>
+        <p>Width, height, and — critically — depth of the alcove or wall. Also: how far can the doors swing open without hitting something?</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">👔</div>
+        <h3>What are you storing?</h3>
+        <p>Long dresses need 140–160 cm hanging space. Mostly folded clothes? Shelves beat rails. Shoes, bags, and accessories all need their own consideration.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">🏠</div>
+        <h3>Is this a permanent home?</h3>
+        <p>If you're renting or likely to move, a freestanding wardrobe is safer. If it's your long-term home, a fitted wardrobe is usually better value over time.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">💶</div>
+        <h3>What's your real budget?</h3>
+        <p>Include delivery, installation (if needed), any extra interior fittings, and the cost of handles, lighting, or a mirror if not included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ SPACE & DIMENSIONS ════════════════════════════ -->
+<section id="space">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">Decision 01</p>
+    <h2>Space & Dimensions</h2>
+    <p>Measure three times. The wardrobe that looked perfect online can be ruined by a sloping ceiling, a skirting board, or a radiator you forgot about. Before looking at any product, do this first.</p>
+
+    <h3>What to measure</h3>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Measurement</th>
+          <th>What to look for</th>
+          <th>Typical range</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Width</strong></td>
+          <td>Measure at floor, mid-height, and top — walls are rarely perfectly vertical</td>
+          <td>60 cm – 300+ cm</td>
+        </tr>
+        <tr>
+          <td><strong>Height</strong></td>
+          <td>Measure floor-to-ceiling, and note any coving or cornicing</td>
+          <td>200 cm – 250 cm typical</td>
+        </tr>
+        <tr>
+          <td><strong>Depth</strong></td>
+          <td>Standard wardrobe depth is 58–62 cm. Less won't fit hangers. Note pipes, outlets behind the wall.</td>
+          <td>50–65 cm</td>
+        </tr>
+        <tr>
+          <td><strong>Door clearance</strong></td>
+          <td>Hinged doors need 45–65 cm of swing space. Sliding doors need none — but they block part of the interior.</td>
+          <td>45–65 cm (hinged)</td>
+        </tr>
+        <tr>
+          <td><strong>Diagonal carry</strong></td>
+          <td>Can the wardrobe be carried up your staircase and through your bedroom door? Check if it can be disassembled.</td>
+          <td>Varies</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="tip">
+      <strong>Pro tip:</strong> Use masking tape on the floor and wall to mock up the wardrobe footprint before buying. Stand inside the taped area and open a pretend door — it reveals problems fast.
+    </div>
+
+    <div class="decision-box">
+      <h3>Your decisions here</h3>
+      <ul>
+        <li>Single, double, or triple wardrobe — based on your available width?</li>
+        <li>Will it fit under a sloped ceiling? (Look for models with adjustable tops or custom heights)</li>
+        <li>Can it physically enter the room? If not, it needs to flat-pack or be a fitted build-in</li>
+        <li>Do you need it to fill floor-to-ceiling? (Maximises storage; minimises dust traps on top)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ TYPE & DOORS ════════════════════════════════ -->
+<section id="type">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">Decision 02</p>
+    <h2>Type & Door Style</h2>
+    <p>The biggest structural decision: freestanding or fitted? And how should the doors open?</p>
+
+    <div class="two-col">
+      <div>
+        <h3>Freestanding</h3>
+        <p>A self-contained unit that stands against a wall. Available off the shelf, easier to move, no installation required beyond assembly. The downside: a gap at the top collects dust, and standard sizes may not fill your wall perfectly.</p>
+        <p><strong>Best for:</strong> renters, those on a tighter budget, smaller rooms, and anyone who wants flexibility.</p>
+      </div>
+      <div>
+        <h3>Fitted / Built-in</h3>
+        <p>Custom-built or semi-custom panels fitted to your exact wall dimensions, typically floor-to-ceiling. More expensive, but it maximises space, looks intentional, and adds value to the home. Harder to remove if you change your mind.</p>
+        <p><strong>Best for:</strong> homeowners, awkward spaces, or anyone who wants maximum storage from a specific wall.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2rem;">Door styles compared</h3>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Door type</th>
+          <th>Pros</th>
+          <th>Cons</th>
+          <th>Room size fit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hinged (swing)</strong></td>
+          <td>Full access to interior; cleaner look; more door style options</td>
+          <td>Needs swing clearance (45–65 cm) in front</td>
+          <td>Medium–large rooms</td>
+        </tr>
+        <tr>
+          <td><strong>Sliding</strong></td>
+          <td>No swing space needed; good for tight bedrooms</td>
+          <td>Only half the wardrobe is accessible at once; tracks collect dust</td>
+          <td>Small–medium rooms</td>
+        </tr>
+        <tr>
+          <td><strong>Bi-fold</strong></td>
+          <td>Less swing than hinged; decent access</td>
+          <td>Mechanism can wear; not ideal for heavy doors</td>
+          <td>Small–medium rooms</td>
+        </tr>
+        <tr>
+          <td><strong>Open / no doors</strong></td>
+          <td>Cheapest; full visibility; easy access</td>
+          <td>Everything is exposed; needs tidiness; collects dust</td>
+          <td>Any, if tidy</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="decision-box">
+      <h3>Your decisions here</h3>
+      <ul>
+        <li>Freestanding or fitted — and are you renting or owning?</li>
+        <li>How much clearance is in front of the wardrobe wall?</li>
+        <li>Do you want a mirror on the door? (Adds light, makes rooms feel larger)</li>
+        <li>How many doors? (More doors = better access to a wide unit)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ INTERIOR LAYOUT ════════════════════════════ -->
+<section id="interior">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">Decision 03</p>
+    <h2>Interior Layout</h2>
+    <p>The outside of a wardrobe is largely a style decision. The interior is a functionality decision — and it's where most people get it wrong by copying someone else's layout rather than thinking about their own wardrobe habits.</p>
+
+    <h3>Audit what you own first</h3>
+    <p>Before choosing rails, shelves, or drawers, do a rough count of: how many hanging items (shirts, jackets, dresses), how many folded items (jumpers, jeans, t-shirts), shoes, accessories, and anything else. Most people have more folded than hanging, yet wardrobes often ship with more rail space than shelf space.</p>
+
+    <h3>The main interior elements</h3>
+    <table class="spec-table">
+      <thead>
+        <tr><th>Element</th><th>Best for</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Single hanging rail</strong></td>
+          <td>Shirts, jackets, short dresses</td>
+          <td>Typically 90–100 cm high; allows a small shelf or drawer below</td>
+        </tr>
+        <tr>
+          <td><strong>Double hanging rail</strong></td>
+          <td>Shirts, trousers folded over hangers</td>
+          <td>Two rails stacked: very efficient for short items; no room below</td>
+        </tr>
+        <tr>
+          <td><strong>Long hanging section</strong></td>
+          <td>Full-length dresses, coats, robes</td>
+          <td>Needs at least 140–160 cm of clear vertical space</td>
+        </tr>
+        <tr>
+          <td><strong>Fixed shelves</strong></td>
+          <td>Folded clothes, bags, hats, boxes</td>
+          <td>Cheaper than drawers; adjustable is better than fixed</td>
+        </tr>
+        <tr>
+          <td><strong>Drawers</strong></td>
+          <td>Socks, underwear, accessories, small folded items</td>
+          <td>Soft-close runners are worth the extra cost</td>
+        </tr>
+        <tr>
+          <td><strong>Shoe shelf / rack</strong></td>
+          <td>Trainers, flat shoes (angled racks)</td>
+          <td>Allow 15–18 cm per pair; boots need 30+ cm vertical</td>
+        </tr>
+        <tr>
+          <td><strong>Trouser rack / pull-out</strong></td>
+          <td>Trousers, suits, belts</td>
+          <td>Space-efficient alternative to folding</td>
+        </tr>
+        <tr>
+          <td><strong>Accessory inserts</strong></td>
+          <td>Watches, jewellery, ties</td>
+          <td>Drawer inserts often sold separately</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="tip">
+      <strong>The Marie Kondo rule applied to wardrobes:</strong> Drawers are better than shelves for folded clothes — you see everything at once when you look down, rather than disturbing a pile to find what's underneath.
+    </div>
+
+    <div class="decision-box">
+      <h3>Your decisions here</h3>
+      <ul>
+        <li>How many items hang vs fold? (Drives the rail/shelf ratio)</li>
+        <li>Do you have any long garments needing 150+ cm of clear height?</li>
+        <li>Do you want interior lighting? (LED strips are cheap to add)</li>
+        <li>Is the interior configuration fixed, or can you reconfigure it later?</li>
+        <li>Does the wardrobe include the fittings, or are they extra?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ MATERIAL & FINISH ════════════════════════════ -->
+<section id="material">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">Decision 04</p>
+    <h2>Material & Finish</h2>
+    <p>Wardrobe construction quality varies enormously at every price point. Understanding what you're looking at helps you spot where a manufacturer has cut corners.</p>
+
+    <div class="two-col">
+      <div>
+        <h3>MDF (Medium Density Fibreboard)</h3>
+        <p>The most common material in mid-range wardrobes. Smooth, takes paint and veneer well, holds screws acceptably. Heavy, and doesn't love humidity. Look for boards that are at least 16–18 mm thick.</p>
+      </div>
+      <div>
+        <h3>Chipboard / Particleboard</h3>
+        <p>Cheaper than MDF. Most flat-pack furniture is chipboard. Fine for normal use; avoid it in damp rooms. Lower-quality chipboard strips screws when reassembled — check the density rating (aim for >650 kg/m³).</p>
+      </div>
+      <div>
+        <h3>Solid wood</h3>
+        <p>Expensive, heavy, beautiful, and long-lasting. Pine is affordable; oak, walnut, and ash are premium. Can be refinished. Expands slightly with humidity — factor this in if it's a tight fit.</p>
+      </div>
+      <div>
+        <h3>Plywood</h3>
+        <p>Stronger than MDF or chipboard, holds screws better, and more resistant to moisture. Common in high-quality fitted wardrobes. Costs more but worth it for carcasses that take heavy loads.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2rem;">Door finishes</h3>
+    <table class="spec-table">
+      <thead>
+        <tr><th>Finish</th><th>Look</th><th>Durability</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Matt lacquer</strong></td>
+          <td>Soft, contemporary</td>
+          <td>Good</td>
+          <td>Fingerprints less visible than gloss; very on-trend</td>
+        </tr>
+        <tr>
+          <td><strong>High gloss</strong></td>
+          <td>Sleek, reflective</td>
+          <td>Good if thick</td>
+          <td>Shows fingerprints; reflects light well in dark rooms</td>
+        </tr>
+        <tr>
+          <td><strong>Wood veneer</strong></td>
+          <td>Warm, natural</td>
+          <td>Very good</td>
+          <td>Real wood surface over MDF/ply; better than foil wrap</td>
+        </tr>
+        <tr>
+          <td><strong>Foil wrap / PVC</strong></td>
+          <td>Mimics wood or gloss</td>
+          <td>Fair</td>
+          <td>Can peel at edges over time; common in budget ranges</td>
+        </tr>
+        <tr>
+          <td><strong>Painted MDF</strong></td>
+          <td>Clean, customisable</td>
+          <td>Good</td>
+          <td>Common in bespoke fitted wardrobes; can match any wall colour</td>
+        </tr>
+        <tr>
+          <td><strong>Mirror</strong></td>
+          <td>Reflective, opens space</td>
+          <td>Very good</td>
+          <td>Adds 5–10 kg per door; check hinge rating</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="decision-box">
+      <h3>Your decisions here</h3>
+      <ul>
+        <li>What does the rest of the room look like? (Match or contrast deliberately)</li>
+        <li>Is the room humid? (Avoid chipboard; consider moisture-resistant MDF)</li>
+        <li>Do you want handles or push-to-open / J-pull doors?</li>
+        <li>Will you see the inside walls of the wardrobe? (Some interiors are plain white even when the exterior is wood)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ BUDGET ═════════════════════════════════ -->
+<section id="budget">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">Decision 05</p>
+    <h2>Budget</h2>
+    <p>Wardrobes range from €80 flat-pack units to €8,000+ bespoke fitted systems. Here's what you actually get at each level — and where the money is well spent vs where it's largely cosmetic.</p>
+
+    <table class="spec-table">
+      <thead>
+        <tr><th>Tier</th><th>Typical cost</th><th>What you get</th><th>Watch out for</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Budget</strong></td>
+          <td>€80–300</td>
+          <td>Basic flat-pack; limited interior options; thin boards; basic hinges</td>
+          <td>Sagging shelves; wobbly structure; poor longevity under heavy use</td>
+        </tr>
+        <tr>
+          <td><strong>Mid-range</strong></td>
+          <td>€300–1,200</td>
+          <td>Better board thickness; soft-close options; more interior configurations; mirror doors available</td>
+          <td>Fittings often sold separately; delivery/installation can add 20–30%</td>
+        </tr>
+        <tr>
+          <td><strong>Premium</strong></td>
+          <td>€1,200–3,500</td>
+          <td>Solid construction; quality hinges and runners; better aesthetics; often modular</td>
+          <td>Price creep from add-ons; ensure the base price is comparable</td>
+        </tr>
+        <tr>
+          <td><strong>Bespoke fitted</strong></td>
+          <td>€2,500–10,000+</td>
+          <td>Custom dimensions; full interior design; installation included; adds home value</td>
+          <td>Long lead times (4–12 weeks); permanent; requires measuring survey</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Where to spend more</h3>
+    <ul class="checklist">
+      <li><span class="check-icon">✓</span> <span><strong>Drawer runners</strong> — cheap runners jam and wear fast. Full-extension, soft-close runners are worth every euro.</span></li>
+      <li><span class="check-icon">✓</span> <span><strong>Hinges</strong> — quality hinges (Blum, Grass, Häfele) stay aligned for years. Budget hinges sag within 12 months under a heavy mirror door.</span></li>
+      <li><span class="check-icon">✓</span> <span><strong>Board thickness</strong> — 18 mm minimum for shelves carrying folded clothes. 16 mm on a 90 cm span will visibly sag within a year.</span></li>
+      <li><span class="check-icon">✓</span> <span><strong>Interior flexibility</strong> — pay for a system where you can move shelves and add components later as your needs change.</span></li>
+    </ul>
+
+    <h3 style="margin-top:1.5rem;">Where you can save</h3>
+    <ul class="checklist">
+      <li><span class="check-icon">✓</span> <span>Door handles — they're easy to upgrade later with off-the-shelf hardware.</span></li>
+      <li><span class="check-icon">✓</span> <span>Lighting — LED strip lights from a hardware store cost under €15 and can be added yourself.</span></li>
+      <li><span class="check-icon">✓</span> <span>Mirror — a separate wall mirror or door-hanging mirror avoids the weight premium on mirror doors.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ SUPPLIERS ════════════════════════════════ -->
+<section id="suppliers">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">Decision 06</p>
+    <h2>Where to Buy</h2>
+    <p>These are the main categories of supplier, with the leading options in each. Prices and availability vary by country — links go to the main European or international site.</p>
+
+    <h3>Flat-pack & ready-to-assemble</h3>
+    <div class="supplier-grid">
+      <div class="supplier-card">
+        <span class="supplier-tag">Flat-pack</span>
+        <h3>IKEA PAX</h3>
+        <p>The most popular wardrobe system in Europe. Endlessly configurable with a huge accessory ecosystem. Good value; quality is functional rather than luxurious.</p>
+        <a href="https://www.ikea.com/nl/en/cat/pax-system-19086/" target="_blank" rel="noopener">Visit IKEA PAX →</a>
+      </div>
+      <div class="supplier-card">
+        <span class="supplier-tag">Flat-pack</span>
+        <h3>IKEA Aurdal</h3>
+        <p>Open shelving system for dressing-room style storage. Mix with drawers, rails, and baskets. Suited to walk-in corners.</p>
+        <a href="https://www.ikea.com/nl/en/cat/open-wardrobes-46239/" target="_blank" rel="noopener">Visit IKEA →</a>
+      </div>
+      <div class="supplier-card">
+        <span class="supplier-tag">Mid-range flat-pack</span>
+        <h3>Wimex / Otto</h3>
+        <p>German-branded mid-range wardrobe ranges sold across Europe. Better board quality than budget options; more design options than IKEA.</p>
+        <a href="https://www.otto.nl/s/kledingkasten/" target="_blank" rel="noopener">Browse Otto →</a>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2rem;">Semi-custom & modular systems</h3>
+    <div class="supplier-grid">
+      <div class="supplier-card">
+        <span class="supplier-tag">Modular</span>
+        <h3>Flexa</h3>
+        <p>Danish modular furniture brand known for flexibility and solid build quality. Mix units to fill any wall configuration. Popular in the Netherlands.</p>
+        <a href="https://www.flexa.nl/" target="_blank" rel="noopener">Visit Flexa →</a>
+      </div>
+      <div class="supplier-card">
+        <span class="supplier-tag">Modular / premium</span>
+        <h3>Vibo / Elfa</h3>
+        <p>Elfa is a Swedish wall-mounted shelving and wardrobe system. Modular, strong, and reconfigurable. Sold through The Container Store internationally.</p>
+        <a href="https://www.elfa.com/" target="_blank" rel="noopener">Visit Elfa →</a>
+      </div>
+      <div class="supplier-card">
+        <span class="supplier-tag">Premium modular</span>
+        <h3>Hay New Order</h3>
+        <p>Design-forward Danish system. More aesthetic than purely functional. Good for open dressing room configurations in design-conscious homes.</p>
+        <a href="https://hay.com/collections/new-order" target="_blank" rel="noopener">Visit Hay →</a>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2rem;">Bespoke fitted wardrobe companies</h3>
+    <div class="supplier-grid">
+      <div class="supplier-card">
+        <span class="supplier-tag">Bespoke fitted</span>
+        <h3>Hammonds</h3>
+        <p>UK's largest fitted wardrobe company; now ships to parts of Europe. Full design and installation service. Long track record, multiple style ranges.</p>
+        <a href="https://www.hammonds-uk.com/" target="_blank" rel="noopener">Visit Hammonds →</a>
+      </div>
+      <div class="supplier-card">
+        <span class="supplier-tag">Bespoke fitted</span>
+        <h3>Kledingkast.nl</h3>
+        <p>Dutch specialist in custom-fitted wardrobes. Design service available. Good reviews within the Netherlands. Measure-and-quote process.</p>
+        <a href="https://www.kledingkast.nl/" target="_blank" rel="noopener">Visit kledingkast.nl →</a>
+      </div>
+      <div class="supplier-card">
+        <span class="supplier-tag">Bespoke fitted</span>
+        <h3>Hulsta</h3>
+        <p>German premium bedroom and wardrobe brand. High build quality, long warranty, designed to last decades. Available through furniture retailers across Europe.</p>
+        <a href="https://www.huelsta.com/" target="_blank" rel="noopener">Visit Hülsta →</a>
+      </div>
+      <div class="supplier-card">
+        <span class="supplier-tag">Bespoke / Luxury</span>
+        <h3>Poliform</h3>
+        <p>Italian luxury fitted wardrobe and dressing room systems. Architecural quality, beautiful finishes. For significant budgets and design-led interiors.</p>
+        <a href="https://www.poliform.it/en/wardrobes-and-dressing-rooms/" target="_blank" rel="noopener">Visit Poliform →</a>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2rem;">Dutch / Benelux retailers</h3>
+    <div class="supplier-grid">
+      <div class="supplier-card">
+        <span class="supplier-tag">Dutch retailer</span>
+        <h3>Leen Bakker</h3>
+        <p>Budget to mid-range Dutch home goods chain. Good selection of ready-made wardrobes at accessible prices. Physical stores across the Netherlands.</p>
+        <a href="https://www.leenbakker.nl/kasten/kledingkasten" target="_blank" rel="noopener">Visit Leen Bakker →</a>
+      </div>
+      <div class="supplier-card">
+        <span class="supplier-tag">Dutch retailer</span>
+        <h3>BCC / Fonq</h3>
+        <p>Fonq is a Dutch online home store with a solid wardrobe selection spanning budget through to premium brands. Good delivery and returns policy.</p>
+        <a href="https://www.fonq.nl/producten/kledingkasten/" target="_blank" rel="noopener">Visit Fonq →</a>
+      </div>
+      <div class="supplier-card">
+        <span class="supplier-tag">Dutch retailer</span>
+        <h3>Bol.com</h3>
+        <p>The Netherlands' largest online retailer. Good for comparing prices across brands; use it to research rather than necessarily to buy for large items.</p>
+        <a href="https://www.bol.com/nl/l/kledingkasten/" target="_blank" rel="noopener">Visit Bol.com →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FINAL CHECKLIST ════════════════════════════════ -->
+<section id="checklist">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">Before you buy</p>
+    <h2>The full pre-purchase checklist</h2>
+    <p>Run through this before placing any order. It takes 10 minutes and saves expensive mistakes.</p>
+
+    <ul class="checklist">
+      <li><span class="check-icon">✓</span><span>Measured width, height, and depth of the space — at multiple points</span></li>
+      <li><span class="check-icon">✓</span><span>Confirmed the wardrobe can physically enter the room (staircase, door width, ceiling height on route)</span></li>
+      <li><span class="check-icon">✓</span><span>Checked if flat-pack or freestanding — and that it can be disassembled if needed later</span></li>
+      <li><span class="check-icon">✓</span><span>Chosen the right door type for the available clearance space</span></li>
+      <li><span class="check-icon">✓</span><span>Audited what you're storing and matched the interior layout to it</span></li>
+      <li><span class="check-icon">✓</span><span>Confirmed interior fittings are included (not sold separately at extra cost)</span></li>
+      <li><span class="check-icon">✓</span><span>Checked board thickness (min 16 mm; 18 mm preferred for shelves)</span></li>
+      <li><span class="check-icon">✓</span><span>Looked up the hinge and drawer runner brand — quality hardware makes a big difference</span></li>
+      <li><span class="check-icon">✓</span><span>Confirmed delivery cost and lead time</span></li>
+      <li><span class="check-icon">✓</span><span>Checked return / exchange policy if something arrives damaged</span></li>
+      <li><span class="check-icon">✓</span><span>Budgeted for assembly — either your time, or a handyman (typically €80–150 for a large unit)</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ FOOTER ═════════════════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#D6CEC3; font-family:'Playfair Display',serif;">The Wardrobe Guide</strong><br />
+        A practical buyer's reference. No affiliate links. No sponsored content.
+      </div>
+      <div style="text-align:right;">
+        <a href="#top" class="back-top">↑ Back to top</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Active decision strip highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.decision-item');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navItems.forEach(item => {
+          item.style.background = '';
+          if (item.getAttribute('href') === '#' + entry.target.id) {
+            item.style.background = 'var(--card)';
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => sectionObserver.observe(s));
+</script>
+
+</body>
+</html>
