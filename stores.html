@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wardrobe Stores in South Holland — The Wardrobe Guide</title>
+  <meta name="description" content="Where to buy a wardrobe in South Holland. Physical stores in Rotterdam, Den Haag, Delft, Schiedam and beyond — with ratings, opening hours, and a live map." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --linen:    #F8F5F0;
+      --card:     #EDE8E0;
+      --walnut:   #8B5E3C;
+      --walnut-l: #B5845A;
+      --sage:     #7A8C6E;
+      --charcoal: #1C1C1C;
+      --mid:      #5A5A5A;
+      --rule:     #D6CEC3;
+      --white:    #FFFFFF;
+
+      --display: 'Playfair Display', Georgia, serif;
+      --body:    'Inter', system-ui, sans-serif;
+      --mono:    'Fira Mono', monospace;
+
+      --max: 1040px;
+      --gap: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--linen);
+      color: var(--charcoal);
+      font-family: var(--body);
+      font-size: clamp(15px, 1.6vw, 17px);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.25; }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+    h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 0.5em; }
+    h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.3em; }
+    p  { margin-bottom: 1em; }
+    p:last-child { margin-bottom: 0; }
+    a  { color: var(--walnut); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: var(--walnut-l); }
+    strong { font-weight: 600; }
+
+    .wrap {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: clamp(1.2rem, 5vw, 2.5rem);
+    }
+
+    section { padding-block: var(--gap); }
+    section + section { border-top: 1px solid var(--rule); }
+
+    /* ─── Site nav ──────────────────────────────────────────────── */
+    .site-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+      padding-block: 0.75rem;
+    }
+    .site-nav-inner {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: clamp(1.2rem, 5vw, 2.5rem);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-family: var(--mono);
+      color: var(--mid);
+    }
+    .site-nav a { color: var(--walnut); text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    .site-nav-sep { color: var(--rule); }
+
+    /* ─── Hero ──────────────────────────────────────────────────── */
+    .hero {
+      background: var(--charcoal);
+      color: var(--linen);
+      padding-block: clamp(3rem, 7vw, 5rem);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg, transparent, transparent 59px,
+        rgba(255,255,255,0.03) 59px, rgba(255,255,255,0.03) 60px
+      );
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--walnut-l);
+      margin-bottom: 1rem;
+    }
+    .hero h1 { color: var(--white); max-width: 640px; margin-bottom: 1rem; }
+    .hero h1 em { color: var(--walnut-l); font-style: italic; }
+    .hero-sub { font-size: 1rem; color: #C5B9A8; max-width: 560px; line-height: 1.65; }
+
+    /* ─── Section eyebrow ───────────────────────────────────────── */
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--walnut);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ─── Filter bar ────────────────────────────────────────────── */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+    .filter-btn {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--white);
+      color: var(--mid);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--charcoal);
+      color: var(--linen);
+      border-color: var(--charcoal);
+    }
+
+    /* ─── Map + list layout ─────────────────────────────────────── */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .map-layout { grid-template-columns: 1fr; }
+    }
+
+    /* ─── Map container ─────────────────────────────────────────── */
+    #map {
+      height: 500px;
+      border-radius: 10px;
+      border: 1px solid var(--rule);
+      overflow: hidden;
+      position: sticky;
+      top: 80px;
+    }
+
+    /* ─── Store list ────────────────────────────────────────────── */
+    .store-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 0.3rem;
+    }
+    .store-list::-webkit-scrollbar { width: 4px; }
+    .store-list::-webkit-scrollbar-track { background: var(--card); border-radius: 2px; }
+    .store-list::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+
+    .store-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      cursor: pointer;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+    .store-card:hover, .store-card.active {
+      border-color: var(--walnut);
+      box-shadow: 0 2px 10px rgba(139,94,60,0.12);
+    }
+    .store-card.active { background: #FDF9F5; }
+
+    .store-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .store-name {
+      font-family: var(--display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .store-tag {
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .tag-budget    { background: #EEF0E8; color: #5A7040; }
+    .tag-mid       { background: #EDE8E0; color: #7A5C3A; }
+    .tag-premium   { background: #E8EAF0; color: #3A4A7A; }
+    .tag-flatpack  { background: #F0EAE8; color: #7A3A3A; }
+    .tag-mall      { background: #EAE8F0; color: #4A3A7A; }
+
+    .store-meta {
+      font-size: 0.78rem;
+      color: var(--mid);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.4rem;
+    }
+    .store-rating { color: var(--walnut); font-weight: 600; }
+    .store-desc {
+      font-size: 0.82rem;
+      color: var(--mid);
+      line-height: 1.5;
+      margin-bottom: 0.6rem;
+    }
+    .store-hours {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--sage);
+    }
+    .store-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--walnut);
+      text-decoration: none;
+      border: 1px solid var(--walnut);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .store-link:hover { background: var(--walnut); color: var(--white); }
+
+    /* ─── Full store grid below map ─────────────────────────────── */
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .store-full-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .store-full-card:hover {
+      box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+      border-color: var(--walnut-l);
+    }
+
+    .store-full-header {
+      padding: 1.1rem 1.3rem 0.7rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .store-full-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .store-full-body { padding: 0.9rem 1.3rem 1.2rem; }
+    .store-full-body p { font-size: 0.86rem; color: var(--mid); margin-bottom: 0.7rem; }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.15rem 0.8rem;
+      font-size: 0.75rem;
+      font-family: var(--mono);
+    }
+    .hours-day { color: var(--mid); }
+    .hours-time { color: var(--charcoal); }
+    .hours-closed { color: #C07060; }
+
+    /* ─── Rating stars ──────────────────────────────────────────── */
+    .stars {
+      display: inline-flex;
+      gap: 1px;
+      color: #E8A830;
+      font-size: 0.85rem;
+    }
+    .rating-num {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--mid);
+      margin-left: 0.3rem;
+    }
+
+    /* ─── Tip ───────────────────────────────────────────────────── */
+    .tip {
+      background: linear-gradient(135deg, #EEF1EB 0%, #E8EADE 100%);
+      border-radius: 6px;
+      padding: 1.1rem 1.4rem;
+      margin-block: 1.4rem;
+      font-size: 0.9rem;
+    }
+    .tip strong { color: var(--sage); }
+
+    /* ─── Scroll reveal ─────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+    /* ─── Back-link section ─────────────────────────────────────── */
+    .back-section {
+      text-align: center;
+      padding-block: 3rem;
+    }
+    .back-section p { color: var(--mid); max-width: 400px; margin-inline: auto; margin-bottom: 1.5rem; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--charcoal);
+      color: var(--linen);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 5px;
+      transition: background 0.18s;
+      margin: 0.3rem;
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--walnut);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 5px;
+      border: 1px solid var(--walnut);
+      transition: all 0.18s;
+      margin: 0.3rem;
+    }
+    .btn-secondary:hover { background: var(--walnut); color: var(--white); }
+
+    /* ─── Footer ────────────────────────────────────────────────── */
+    footer {
+      background: var(--charcoal);
+      color: #9A8E82;
+      padding-block: 2.5rem;
+      font-size: 0.83rem;
+    }
+    footer a { color: var(--walnut-l); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .back-top { display: inline-block; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--walnut-l); text-decoration: none; }
+    .back-top:hover { color: var(--white); }
+
+    /* ─── Leaflet popup override ────────────────────────────────── */
+    .leaflet-popup-content-wrapper {
+      border-radius: 8px !important;
+      font-family: var(--body) !important;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15) !important;
+    }
+    .leaflet-popup-content { margin: 10px 14px !important; font-size: 13px !important; line-height: 1.5 !important; }
+    .popup-name { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+    .popup-tag { font-family: 'Fira Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #8B5E3C; }
+    .popup-addr { font-size: 12px; color: #5A5A5A; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ SITE NAV ═══════════════════════════════════ -->
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="index.html">The Wardrobe Guide</a>
+    <span class="site-nav-sep">/</span>
+    <span>Stores in South Holland</span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════ HERO ═══════════════════════════════════ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="hero-eyebrow">The Wardrobe Guide — Store Finder</p>
+    <h1>Where to buy a wardrobe in <em>South Holland</em></h1>
+    <p class="hero-sub">Physical stores across Rotterdam, Den Haag, Delft, Schiedam and the wider province — so you can see, touch, and judge for yourself before buying.</p>
+  </div>
+</header>
+
+<!-- ══════════════════════════════ MAP SECTION ════════════════════════════════ -->
+<section id="map-section">
+  <div class="wrap">
+    <p class="section-eyebrow">Store finder</p>
+    <h2>All stores on the map</h2>
+    <p>Click a store in the list to highlight it on the map, or click a map pin to see details. Use the filters to narrow by area or type.</p>
+
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-filter="all">All stores</button>
+      <button class="filter-btn" data-filter="rotterdam">Rotterdam</button>
+      <button class="filter-btn" data-filter="schiedam">Schiedam</button>
+      <button class="filter-btn" data-filter="den-haag">Den Haag</button>
+      <button class="filter-btn" data-filter="delft">Delft</button>
+      <button class="filter-btn" data-filter="flatpack">Flat-pack / IKEA</button>
+      <button class="filter-btn" data-filter="premium">Premium</button>
+    </div>
+
+    <div class="map-layout">
+      <div id="map"></div>
+      <div class="store-list" id="store-list"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FULL STORE DETAILS ════════════════════════════ -->
+<section id="details">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">Full details</p>
+    <h2>Store-by-store breakdown</h2>
+    <p>Opening hours, what to expect, and a rating from Google. Use this to plan your visits — not every store carries wardrobes as their main product, so notes below tell you what's worth the trip.</p>
+
+    <div class="store-grid" id="store-grid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ TIPS SECTION ══════════════════════════════ -->
+<section id="tips">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">Before you go</p>
+    <h2>Tips for visiting wardrobe showrooms</h2>
+
+    <div class="tip">
+      <strong>Bring your measurements.</strong> Width, height, and depth of your space — written down, not just in your head. Sales staff can't help you properly without them, and you'll almost certainly forget the exact numbers in the excitement of seeing the products.
+    </div>
+
+    <div class="tip">
+      <strong>Open every drawer.</strong> Don't judge a wardrobe by how it looks closed. Pull every drawer fully out, push it back slowly, and test the hinges on every door. Quality runners and hinges move smoothly and silently. Bad ones wobble, drag, and slam.
+    </div>
+
+    <div class="tip">
+      <strong>Ask what's included.</strong> Interior fittings, assembly, and delivery are often quoted separately. Get a total cost before comparing stores — a wardrobe at €800 that needs €200 in extras and €120 for delivery is more expensive than one priced at €950 all-in.
+    </div>
+
+    <div class="tip">
+      <strong>Check lead time.</strong> Many furniture stores in the Netherlands work to 6–14 week delivery windows, especially for custom or semi-custom pieces. If you need it sooner, ask specifically — or buy from stock at IKEA Delft or Barendrecht.
+    </div>
+
+    <div class="tip">
+      <strong>Woonmall Alexandrium</strong> (Rotterdam) is the most efficient single stop — multiple furniture brands under one roof, free parking, and a good spread of price points. Worth going there first to calibrate your taste before visiting smaller specialists.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ BACK SECTION ══════════════════════════════ -->
+<section id="back">
+  <div class="wrap reveal back-section">
+    <p class="section-eyebrow">Continue your research</p>
+    <h2>Back to the guides</h2>
+    <p>The store finder is the last step — use the main guide and colour guide to arrive knowing exactly what you want.</p>
+    <div>
+      <a href="index.html" class="btn-primary">← Main buying guide</a>
+      <a href="colour-guide.html" class="btn-secondary">Colour guide →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ FOOTER ═════════════════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#D6CEC3; font-family:'Playfair Display',serif;">The Wardrobe Guide</strong><br />
+        A practical buyer's reference. No affiliate links. No sponsored content.
+      </div>
+      <div><a href="#top" class="back-top">↑ Back to top</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const STORES = [
+  {
+    id: 1,
+    name: "Woonmall Alexandrium",
+    tag: "Shopping Mall", tagClass: "tag-mall",
+    area: "rotterdam",
+    lat: 51.9515, lng: 4.5627,
+    address: "Watermanweg 231, 3067 GA Rotterdam",
+    rating: 4.2, reviews: 1876,
+    desc: "Rotterdam's largest home furnishing mall — multiple brands and styles across three floors, including bedroom furniture and wardrobes. The most efficient single stop in South Holland. Free parking on site.",
+    hours: [
+      ["Mon", "13:00–17:30"],
+      ["Tue", "10:00–17:30"],
+      ["Wed", "10:00–17:30"],
+      ["Thu", "10:00–17:30"],
+      ["Fri", "10:00–21:00"],
+      ["Sat", "10:00–17:30"],
+      ["Sun", "12:00–17:00"],
+    ],
+    url: "https://www.alexandrium.nl/woonmall",
+    filters: ["rotterdam","premium"]
+  },
+  {
+    id: 2,
+    name: "Ganezza Furniture",
+    tag: "Mid-range", tagClass: "tag-mid",
+    area: "schiedam",
+    lat: 51.9131, lng: 4.4113,
+    address: "Van Deventerstraat 26, 3113 AL Schiedam",
+    rating: 4.9, reviews: 1292,
+    desc: "One of the highest-rated furniture stores in the region. Contemporary styles at fair prices, attentive staff who actually know their stock. A genuinely good find for bedroom furniture including wardrobes.",
+    hours: [
+      ["Mon", "9:00–18:00"],
+      ["Tue", "9:00–18:00"],
+      ["Wed", "9:00–18:00"],
+      ["Thu", "9:00–20:00"],
+      ["Fri", "9:00–20:00"],
+      ["Sat", "9:00–18:00"],
+      ["Sun", "13:00–17:00"],
+    ],
+    url: "https://maps.google.com/?q=Ganezza+Furniture+Schiedam",
+    filters: ["schiedam","mid"]
+  },
+  {
+    id: 3,
+    name: "AROWONEN Rotterdam",
+    tag: "Premium", tagClass: "tag-premium",
+    area: "rotterdam",
+    lat: 51.9194, lng: 4.4751,
+    address: "Karel Doormanstraat 319, 3012 GH Rotterdam",
+    rating: 4.9, reviews: 71,
+    desc: "Designer home store in central Rotterdam with a beautifully curated selection of premium furniture. Smaller showroom, but high quality and genuinely helpful staff. Suitable if you want something with character.",
+    hours: [
+      ["Mon", "Closed"],
+      ["Tue", "10:00–18:00"],
+      ["Wed", "10:00–18:00"],
+      ["Thu", "10:00–18:00"],
+      ["Fri", "10:00–21:00"],
+      ["Sat", "10:00–18:00"],
+      ["Sun", "12:00–17:00"],
+    ],
+    url: "https://maps.google.com/?q=AROWONEN+Rotterdam",
+    filters: ["rotterdam","premium"]
+  },
+  {
+    id: 4,
+    name: "IKEA Delft",
+    tag: "Flat-pack", tagClass: "tag-flatpack",
+    area: "delft",
+    lat: 52.0129, lng: 4.3817,
+    address: "Olof Palmestraat 1, 2616 LN Delft",
+    rating: 4.2, reviews: 26134,
+    desc: "The main IKEA in South Holland for the PAX wardrobe system. Huge stock of wardrobes available to take home the same day. Accessories and interior fittings all available on site. Open 7 days.",
+    hours: [
+      ["Mon", "10:00–21:00"],
+      ["Tue", "10:00–21:00"],
+      ["Wed", "10:00–21:00"],
+      ["Thu", "10:00–21:00"],
+      ["Fri", "10:00–21:00"],
+      ["Sat", "10:00–21:00"],
+      ["Sun", "10:00–18:00"],
+    ],
+    url: "https://www.ikea.com/nl/en/stores/delft/",
+    filters: ["delft","flatpack"]
+  },
+  {
+    id: 5,
+    name: "IKEA Barendrecht",
+    tag: "Flat-pack", tagClass: "tag-flatpack",
+    area: "rotterdam",
+    lat: 51.8496, lng: 4.5129,
+    address: "Hamburg 1, 2993 LG Barendrecht",
+    rating: 4.1, reviews: 14373,
+    desc: "Second IKEA in the region, south of Rotterdam near the A15. Larger free parking, similar stock to Delft. Good option if you're coming from the south or east of the province.",
+    hours: [
+      ["Mon", "10:00–21:00"],
+      ["Tue", "10:00–21:00"],
+      ["Wed", "10:00–21:00"],
+      ["Thu", "10:00–21:00"],
+      ["Fri", "10:00–21:00"],
+      ["Sat", "10:00–19:00"],
+      ["Sun", "10:00–18:00"],
+    ],
+    url: "https://www.ikea.com/nl/en/stores/barendrecht/",
+    filters: ["rotterdam","flatpack"]
+  },
+  {
+    id: 6,
+    name: "A-meubel Meubelstore Delft",
+    tag: "Mid-range", tagClass: "tag-mid",
+    area: "delft",
+    lat: 51.9835, lng: 4.3721,
+    address: "Schieweg 87-B, 2627 AT Delft",
+    rating: 4.3, reviews: 1785,
+    desc: "Large furniture showroom between Rotterdam and Delft. Good range of bedroom furniture across multiple styles. Staff are helpful and the showroom is well laid out — good for getting ideas on how pieces work together.",
+    hours: [
+      ["Mon", "10:00–18:00"],
+      ["Tue", "10:00–18:00"],
+      ["Wed", "10:00–18:00"],
+      ["Thu", "10:00–18:00"],
+      ["Fri", "10:00–21:00"],
+      ["Sat", "10:00–17:00"],
+      ["Sun", "10:00–17:00"],
+    ],
+    url: "https://www.a-meubel.nl",
+    filters: ["delft","mid"]
+  },
+  {
+    id: 7,
+    name: "WOONENZO Den Haag",
+    tag: "Mid-range", tagClass: "tag-mid",
+    area: "den-haag",
+    lat: 52.0651, lng: 4.3154,
+    address: "Waldorpstraat 230, 2521 CE Den Haag",
+    rating: 4.2, reviews: 535,
+    desc: "Large furniture and home store in Den Haag with a broad range including bedroom furniture. Worth visiting if you're already in the Hague area. Note: check order lead times carefully and confirm in writing.",
+    hours: [
+      ["Mon", "13:00–18:00"],
+      ["Tue", "10:00–18:00"],
+      ["Wed", "10:00–18:00"],
+      ["Thu", "10:00–21:00"],
+      ["Fri", "10:00–18:00"],
+      ["Sat", "10:00–17:30"],
+      ["Sun", "12:00–17:00"],
+    ],
+    url: "https://www.woonenzo.nl",
+    filters: ["den-haag","mid"]
+  },
+  {
+    id: 8,
+    name: "Decor Wonen Den Haag",
+    tag: "Mid-range", tagClass: "tag-mid",
+    area: "den-haag",
+    lat: 52.0723, lng: 4.2908,
+    address: "Loosduinsekade 96, 2571 BS Den Haag",
+    rating: 4.0, reviews: 1024,
+    desc: "Mid-range furniture store in Den Haag with a decent selection of bedroom furniture. Showroom is large and gives a good feel for how pieces work in a real room context.",
+    hours: [
+      ["Mon", "12:00–18:00"],
+      ["Tue", "10:00–18:00"],
+      ["Wed", "10:00–18:00"],
+      ["Thu", "10:00–21:00"],
+      ["Fri", "10:00–18:00"],
+      ["Sat", "10:00–18:00"],
+      ["Sun", "12:00–18:00"],
+    ],
+    url: "https://maps.google.com/?q=Decor+Wonen+Den+Haag",
+    filters: ["den-haag","mid"]
+  },
+  {
+    id: 9,
+    name: "Seven Days Delft",
+    tag: "Premium", tagClass: "tag-premium",
+    area: "delft",
+    lat: 52.0110, lng: 4.3588,
+    address: "Oude Langendijk 7A, 2611 GK Delft",
+    rating: 4.7, reviews: 102,
+    desc: "Boutique furniture and interior design store in central Delft. Smaller than the mall stores but highly curated, with personalised interior advice sessions available to book. Good coffee too.",
+    hours: [
+      ["Mon", "Closed"],
+      ["Tue", "10:00–17:30"],
+      ["Wed", "10:00–17:30"],
+      ["Thu", "10:00–17:30"],
+      ["Fri", "10:00–17:30"],
+      ["Sat", "10:00–17:00"],
+      ["Sun", "Closed"],
+    ],
+    url: "https://maps.google.com/?q=Seven+Days+Delft",
+    filters: ["delft","premium"]
+  },
+];
+
+// ─── Map init ──────────────────────────────────────────────────────────────
+const map = L.map('map').setView([51.97, 4.44], 10);
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  attribution: '© OpenStreetMap contributors © CARTO',
+  maxZoom: 18
+}).addTo(map);
+
+// Custom marker icon
+function makeIcon(color) {
+  return L.divIcon({
+    className: '',
+    html: `<div style="
+      width:28px; height:28px;
+      background:${color};
+      border:2.5px solid white;
+      border-radius:50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow:0 2px 6px rgba(0,0,0,0.25);
+    "></div>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 28],
+    popupAnchor: [0, -28]
+  });
+}
+
+const tagColors = {
+  "tag-flatpack": "#7A3A3A",
+  "tag-mid":      "#8B5E3C",
+  "tag-premium":  "#3A4A7A",
+  "tag-mall":     "#4A3A7A",
+};
+
+const markers = {};
+
+STORES.forEach(s => {
+  const color = tagColors[s.tagClass] || "#8B5E3C";
+  const marker = L.marker([s.lat, s.lng], { icon: makeIcon(color) })
+    .addTo(map)
+    .bindPopup(`
+      <div class="popup-name">${s.name}</div>
+      <div class="popup-tag">${s.tag}</div>
+      <div class="popup-addr">${s.address}</div>
+    `);
+
+  marker.on('click', () => {
+    highlightCard(s.id);
+  });
+
+  markers[s.id] = marker;
+});
+
+// ─── Render sidebar list ───────────────────────────────────────────────────
+function renderStars(r) {
+  const full = Math.floor(r);
+  const half = r - full >= 0.5 ? 1 : 0;
+  const empty = 5 - full - half;
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
+}
+
+function renderSidebarCards(stores) {
+  const list = document.getElementById('store-list');
+  list.innerHTML = '';
+  stores.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'store-card';
+    card.dataset.id = s.id;
+    card.innerHTML = `
+      <div class="store-card-top">
+        <div class="store-name">${s.name}</div>
+        <span class="store-tag ${s.tagClass}">${s.tag}</span>
+      </div>
+      <div class="store-meta">
+        <span class="store-rating">${s.rating} ★</span>
+        <span>${s.reviews.toLocaleString()} reviews</span>
+        <span>${s.address.split(',')[1]?.trim() || ''}</span>
+      </div>
+      <div class="store-desc">${s.desc.substring(0, 90)}…</div>
+    `;
+    card.addEventListener('click', () => {
+      map.setView([s.lat, s.lng], 14);
+      markers[s.id].openPopup();
+      highlightCard(s.id);
+    });
+    list.appendChild(card);
+  });
+}
+
+function highlightCard(id) {
+  document.querySelectorAll('.store-card').forEach(c => c.classList.remove('active'));
+  const card = document.querySelector(`.store-card[data-id="${id}"]`);
+  if (card) {
+    card.classList.add('active');
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+// ─── Render full detail grid ───────────────────────────────────────────────
+function renderGrid(stores) {
+  const grid = document.getElementById('store-grid');
+  grid.innerHTML = '';
+  stores.forEach(s => {
+    const hoursHtml = s.hours.map(([day, time]) =>
+      `<span class="hours-day">${day}</span><span class="hours-time ${time === 'Closed' ? 'hours-closed' : ''}">${time}</span>`
+    ).join('');
+
+    const card = document.createElement('div');
+    card.className = 'store-full-card';
+    card.innerHTML = `
+      <div class="store-full-header">
+        <div class="store-full-header-top">
+          <div>
+            <div style="font-family:var(--display);font-size:1.05rem;font-weight:600;">${s.name}</div>
+          </div>
+          <span class="store-tag ${s.tagClass}" style="flex-shrink:0;">${s.tag}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.3rem;margin-top:0.3rem;">
+          <span class="stars">${'★'.repeat(Math.floor(s.rating))}${'☆'.repeat(5-Math.floor(s.rating))}</span>
+          <span class="rating-num">${s.rating} (${s.reviews.toLocaleString()})</span>
+        </div>
+        <div style="font-size:0.78rem;color:var(--mid);margin-top:0.4rem;">${s.address}</div>
+      </div>
+      <div class="store-full-body">
+        <p>${s.desc}</p>
+        <div class="hours-grid">${hoursHtml}</div>
+        <a href="${s.url}" target="_blank" rel="noopener" class="store-link">View store →</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}" target="_blank" rel="noopener" class="store-link" style="margin-left:0.4rem;">Get directions →</a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ─── Filters ──────────────────────────────────────────────────────────────
+let activeFilter = 'all';
+
+document.getElementById('filter-bar').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  activeFilter = btn.dataset.filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+  applyFilter();
+});
+
+function applyFilter() {
+  const filtered = activeFilter === 'all'
+    ? STORES
+    : STORES.filter(s => s.filters.includes(activeFilter));
+
+  // Show/hide markers
+  STORES.forEach(s => {
+    const m = markers[s.id];
+    if (filtered.find(f => f.id === s.id)) {
+      if (!map.hasLayer(m)) map.addLayer(m);
+    } else {
+      if (map.hasLayer(m)) map.removeLayer(m);
+    }
+  });
+
+  // Fit map to visible markers
+  if (filtered.length > 0) {
+    const bounds = L.latLngBounds(filtered.map(s => [s.lat, s.lng]));
+    map.fitBounds(bounds, { padding: [40, 40] });
+  }
+
+  renderSidebarCards(filtered);
+  renderGrid(filtered);
+}
+
+// ─── Scroll reveal ────────────────────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => {
+    if (el.isIntersecting) { el.target.classList.add('visible'); observer.unobserve(el.target); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── Init ─────────────────────────────────────────────────────────────────
+applyFilter();
+</script>
+</body>
+</html>

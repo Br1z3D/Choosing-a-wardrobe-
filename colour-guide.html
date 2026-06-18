@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wardrobe Colour Guide — The Wardrobe Guide</title>
+  <meta name="description" content="How to choose the right wardrobe colour scheme for your bedroom. Practical palettes, room-matching advice, and finish combinations." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --linen:    #F8F5F0;
+      --card:     #EDE8E0;
+      --walnut:   #8B5E3C;
+      --walnut-l: #B5845A;
+      --sage:     #7A8C6E;
+      --charcoal: #1C1C1C;
+      --mid:      #5A5A5A;
+      --rule:     #D6CEC3;
+      --white:    #FFFFFF;
+
+      --display: 'Playfair Display', Georgia, serif;
+      --body:    'Inter', system-ui, sans-serif;
+      --mono:    'Fira Mono', monospace;
+
+      --max: 860px;
+      --gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--linen);
+      color: var(--charcoal);
+      font-family: var(--body);
+      font-size: clamp(15px, 1.6vw, 17px);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.25; }
+    h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); }
+    h2 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); margin-bottom: 0.5em; }
+    h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.35em; }
+    p  { margin-bottom: 1em; }
+    p:last-child { margin-bottom: 0; }
+    a  { color: var(--walnut); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: var(--walnut-l); }
+    strong { font-weight: 600; }
+    em { font-style: italic; }
+
+    .wrap {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: clamp(1.2rem, 5vw, 2.5rem);
+    }
+
+    section { padding-block: var(--gap); }
+    section + section { border-top: 1px solid var(--rule); }
+
+    /* ─── Site nav breadcrumb ───────────────────────────────────── */
+    .site-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+      padding-block: 0.75rem;
+    }
+    .site-nav-inner {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: clamp(1.2rem, 5vw, 2.5rem);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-family: var(--mono);
+      color: var(--mid);
+    }
+    .site-nav a { color: var(--walnut); text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    .site-nav-sep { color: var(--rule); }
+
+    /* ─── Hero ──────────────────────────────────────────────────── */
+    .hero {
+      background: var(--charcoal);
+      color: var(--linen);
+      padding-block: clamp(3rem, 8vw, 5.5rem);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg, transparent, transparent 59px,
+        rgba(255,255,255,0.03) 59px, rgba(255,255,255,0.03) 60px
+      );
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--walnut-l);
+      margin-bottom: 1rem;
+    }
+    .hero h1 { color: var(--white); max-width: 640px; margin-bottom: 1rem; }
+    .hero h1 em { color: var(--walnut-l); font-style: italic; }
+    .hero-sub { font-size: 1.05rem; color: #C5B9A8; max-width: 520px; line-height: 1.65; }
+
+    /* ─── Section eyebrow ───────────────────────────────────────── */
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--walnut);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ─── Decision box ──────────────────────────────────────────── */
+    .decision-box {
+      border-left: 3px solid var(--walnut);
+      background: var(--card);
+      padding: 1.2rem 1.5rem;
+      border-radius: 0 6px 6px 0;
+      margin-block: 1.5rem;
+    }
+    .decision-box h3 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--walnut);
+      margin-bottom: 0.7rem;
+    }
+    .decision-box ul { list-style: none; padding: 0; }
+    .decision-box ul li {
+      padding: 0.3rem 0;
+      padding-left: 1.1rem;
+      position: relative;
+      font-size: 0.92rem;
+    }
+    .decision-box ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--walnut-l);
+    }
+
+    /* ─── Tip ───────────────────────────────────────────────────── */
+    .tip {
+      background: linear-gradient(135deg, #EEF1EB 0%, #E8EADE 100%);
+      border-radius: 6px;
+      padding: 1.1rem 1.4rem;
+      margin-block: 1.4rem;
+      font-size: 0.9rem;
+    }
+    .tip strong { color: var(--sage); }
+
+    /* ─── Colour palette cards ──────────────────────────────────── */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .palette-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    .palette-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.09); }
+
+    /* The colour swatch strip at top of each card */
+    .palette-swatches {
+      display: flex;
+      height: 72px;
+    }
+    .swatch { flex: 1; }
+
+    .palette-body { padding: 1.2rem 1.3rem; }
+    .palette-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--card);
+      color: var(--mid);
+      border-radius: 3px;
+      padding: 0.15rem 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+    .palette-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+    .palette-desc { font-size: 0.86rem; color: var(--mid); margin-bottom: 0.8rem; }
+    .palette-pairings {
+      font-size: 0.8rem;
+      color: var(--charcoal);
+    }
+    .palette-pairings strong {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--walnut);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* ─── Hex chip inline ───────────────────────────────────────── */
+    .hex-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--mid);
+      margin: 0.15rem 0.3rem 0.15rem 0;
+    }
+    .hex-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.1);
+      flex-shrink: 0;
+    }
+
+    /* ─── Room type match table ─────────────────────────────────── */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-block: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .spec-table th {
+      background: var(--charcoal);
+      color: var(--linen);
+      text-align: left;
+      padding: 0.6rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      font-weight: 400;
+    }
+    .spec-table td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .spec-table tr:nth-child(even) td { background: var(--card); }
+
+    /* ─── Do / Don't grid ───────────────────────────────────────── */
+    .do-dont {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 560px) { .do-dont { grid-template-columns: 1fr; } }
+
+    .do-card, .dont-card {
+      border-radius: 8px;
+      padding: 1.2rem 1.3rem;
+    }
+    .do-card { background: #EEF2EB; border-top: 3px solid var(--sage); }
+    .dont-card { background: #F5EDEB; border-top: 3px solid #C07060; }
+
+    .do-card h3 { color: var(--sage); font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.7rem; }
+    .dont-card h3 { color: #C07060; font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.7rem; }
+
+    .do-card ul, .dont-card ul { list-style: none; padding: 0; }
+    .do-card ul li, .dont-card ul li {
+      font-size: 0.88rem;
+      padding: 0.3rem 0;
+      padding-left: 1.2rem;
+      position: relative;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .do-card ul li:last-child, .dont-card ul li:last-child { border-bottom: none; }
+    .do-card ul li::before { content: '✓'; position: absolute; left: 0; color: var(--sage); }
+    .dont-card ul li::before { content: '✗'; position: absolute; left: 0; color: #C07060; }
+
+    /* ─── Scroll reveal ─────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+    /* ─── Footer ────────────────────────────────────────────────── */
+    footer {
+      background: var(--charcoal);
+      color: #9A8E82;
+      padding-block: 2.5rem;
+      font-size: 0.83rem;
+    }
+    footer a { color: var(--walnut-l); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .back-top { display: inline-block; margin-top: 0.5rem; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--walnut-l); text-decoration: none; }
+    .back-top:hover { color: var(--white); }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ SITE NAV ═══════════════════════════════════ -->
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="index.html">The Wardrobe Guide</a>
+    <span class="site-nav-sep">/</span>
+    <span>Colour Guide</span>
+    <span class="site-nav-sep" style="margin-left:auto;"></span>
+    <a href="stores.html" style="margin-left:auto;">📍 Store finder</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════ HERO ═══════════════════════════════════ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="hero-eyebrow">The Wardrobe Guide — Colour Edition</p>
+    <h1>Choosing the <em>right colour</em> for your wardrobe</h1>
+    <p class="hero-sub">Colour is the detail that ties a wardrobe to the rest of your bedroom — or makes it look like an afterthought. This guide gives you a clear framework for getting it right.</p>
+  </div>
+</header>
+
+<!-- ══════════════════════════════ HOW TO USE ═════════════════════════════════ -->
+<section id="framework">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">The framework</p>
+    <h2>Start with the room, not the wardrobe</h2>
+    <p>A wardrobe colour that looks beautiful on a product page can feel jarring in your actual bedroom. That's because colour doesn't exist in isolation — it reacts to your wall colour, floor, natural light, and the other furniture in the room. The right order is:</p>
+
+    <ol style="padding-left:1.4rem; margin-block: 1rem; display:flex; flex-direction:column; gap:0.6rem;">
+      <li><strong>Identify your room's fixed colours</strong> — floor, walls (current or planned), skirting boards, ceiling.</li>
+      <li><strong>Decide your relationship to those colours</strong> — blend in, contrast, or complement.</li>
+      <li><strong>Choose a palette</strong> from the options below that fits that relationship.</li>
+      <li><strong>Test before committing</strong> — order samples or use a paint app on photos of your room.</li>
+    </ol>
+
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Colour relationship</th>
+          <th>What it means</th>
+          <th>Effect in the room</th>
+          <th>Best when…</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tonal match</strong></td>
+          <td>Wardrobe is the same hue as the wall, slightly lighter or darker</td>
+          <td>Calm, seamless, architectural — the wardrobe disappears</td>
+          <td>Small rooms; you want a built-in look without built-in cost</td>
+        </tr>
+        <tr>
+          <td><strong>Neutral on neutral</strong></td>
+          <td>Wardrobe is white, off-white, or greige against a neutral wall</td>
+          <td>Clean, timeless, never clashes</td>
+          <td>You want flexibility to redecorate the room without changing the wardrobe</td>
+        </tr>
+        <tr>
+          <td><strong>Warm wood tone</strong></td>
+          <td>Wood veneer or wood-effect finish against white/grey/green</td>
+          <td>Warm, organic, grounded</td>
+          <td>You have wooden floors, rattan, or other natural textures to echo</td>
+        </tr>
+        <tr>
+          <td><strong>Bold contrast</strong></td>
+          <td>Dark wardrobe (navy, charcoal, black) against light walls</td>
+          <td>Dramatic, anchoring, modern</td>
+          <td>Large rooms with enough natural light; you want the wardrobe to be a feature</td>
+        </tr>
+        <tr>
+          <td><strong>Accent colour</strong></td>
+          <td>Wardrobe picks up a colour already present in the room (cushions, rug, artwork)</td>
+          <td>Cohesive, intentional, designed</td>
+          <td>You already have a clear room palette and want to reinforce it</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="tip">
+      <strong>Kladjola's shortcut:</strong> Take a photo of your bedroom with your phone and upload it to <a href="https://www.roomsketcher.com" target="_blank" rel="noopener">RoomSketcher</a> or use IKEA's AR app to visualise different wardrobe colours in your actual space before deciding anything.
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════ PALETTE GUIDE ═══════════════════════════════ -->
+<section id="palettes">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">The palettes</p>
+    <h2>Six wardrobe colour schemes — with instructions</h2>
+    <p>Each palette below includes the wardrobe finish, what wall colours it works with, what to pair it with, and what to avoid.</p>
+
+    <div class="palette-grid">
+
+      <!-- 1. Crisp White -->
+      <div class="palette-card">
+        <div class="palette-swatches">
+          <div class="swatch" style="background:#F5F5F5;"></div>
+          <div class="swatch" style="background:#E8E0D5;"></div>
+          <div class="swatch" style="background:#D6CEC3;"></div>
+          <div class="swatch" style="background:#C0B49E;"></div>
+        </div>
+        <div class="palette-body">
+          <span class="palette-tag">Neutral / Universal</span>
+          <h3>Crisp White & Off-White</h3>
+          <p class="palette-desc">The safest and most versatile choice. Works in almost any bedroom, makes spaces feel larger, and never goes out of style. The risk is looking clinical if not warmed up with the right surroundings.</p>
+          <div class="palette-pairings">
+            <strong>Works with walls</strong>
+            White, soft grey, pale sage, warm cream, blush pink, pale blue
+          </div>
+          <div class="palette-pairings" style="margin-top:0.6rem;">
+            <strong>Pair with</strong>
+            Natural linen bedding, rattan or wood furniture, warm-toned rugs, brass or matte gold handles
+          </div>
+          <div class="palette-pairings" style="margin-top:0.6rem;">
+            <strong>Avoid</strong>
+            Stark white in a very warm-toned room — it will look cold and disconnected
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Warm Wood -->
+      <div class="palette-card">
+        <div class="palette-swatches">
+          <div class="swatch" style="background:#C49A6C;"></div>
+          <div class="swatch" style="background:#A07850;"></div>
+          <div class="swatch" style="background:#7A5C3A;"></div>
+          <div class="swatch" style="background:#F0E6D8;"></div>
+        </div>
+        <div class="palette-body">
+          <span class="palette-tag">Natural / Organic</span>
+          <h3>Warm Wood Tones</h3>
+          <p class="palette-desc">Oak, walnut, pine, or wood-effect finishes bring warmth and texture to a bedroom. Works beautifully with natural materials elsewhere in the room. Feels timeless rather than trendy.</p>
+          <div class="palette-pairings">
+            <strong>Works with walls</strong>
+            White, off-white, sage green, warm grey, terracotta, dusty pink
+          </div>
+          <div class="palette-pairings" style="margin-top:0.6rem;">
+            <strong>Pair with</strong>
+            Wood floors (matched or contrasted), linen or cotton bedding, plants, leather or fabric handles
+          </div>
+          <div class="palette-pairings" style="margin-top:0.6rem;">
+            <strong>Avoid</strong>
+            Matching the wardrobe wood exactly to the floor — creates a flat, one-note look. Aim for contrast within the same warmth family.
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Greige / Warm Grey -->
+      <div class="palette-card">
+        <div class="palette-swatches">
+          <div class="swatch" style="background:#C8C0B4;"></div>
+          <div class="swatch" style="background:#B0A89C;"></div>
+          <div class="swatch" style="background:#928A80;"></div>
+          <div class="swatch" style="background:#E8E4DE;"></div>
+        </div>
+        <div class="palette-body">
+          <span class="palette-tag">Soft / Contemporary</span>
+          <h3>Greige & Warm Grey</h3>
+          <p class="palette-desc">The sophisticated middle ground between white and colour. Greige (grey-beige) reads as warm and modern, coordinates with almost everything, and sits comfortably in both traditional and contemporary bedrooms.</p>
+          <div class="palette-pairings">
+            <strong>Works with walls</strong>
+            White, cream, warm grey, pale taupe, sage, dusty blue
+          </div>
+          <div class="palette-pairings" style="margin-top:0.6rem;">
+            <strong>Pair with</strong>
+            Brushed nickel or matte black handles, white or linen bedding, mid-toned wood accents
+          </div>
+          <div class="palette-pairings" style="margin-top:0.6rem;">
+            <strong>Avoid</strong>
+            Cool-toned blue-grey walls — the warm undertone in greige will clash subtly but noticeably
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Deep Navy / Charcoal -->
+      <div class="palette-card">
+        <div class="palette-swatches">
+          <div class="swatch" style="background:#1C2B3A;"></div>
+          <div class="swatch" style="background:#2D3A4A;"></div>
+          <div class="swatch" style="background:#3A4A5A;"></div>
+          <div class="swatch" style="background:#F0EDE8;"></div>
+        </div>
+        <div class="palette-body">
+          <span class="palette-tag">Bold / Statement</span>
+          <h3>Deep Navy & Charcoal</h3>
+          <p class="palette-desc">A dark wardrobe against light walls creates a strong focal point. Navy reads as refined and calm; charcoal as architectural and minimal. Both work in medium-to-large bedrooms with good natural light.</p>
+          <div class="palette-pairings">
+            <strong>Works with walls</strong>
+            White, pale grey, soft cream, pale blush — needs a light wall to balance the depth
+          </div>
+          <div class="palette-pairings" style="margin-top:0.6rem;">
+            <strong>Pair with</strong>
+            Brass or brushed gold handles, warm wood floors, white or ivory bedding, natural textures
+          </div>
+          <div class="palette-pairings" style="margin-top:0.6rem;">
+            <strong>Avoid</strong>
+            Dark walls with a dark wardrobe — unless the room is large and very well-lit, it will feel heavy and enclosed
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Sage & Muted Green -->
+      <div class="palette-card">
+        <div class="palette-swatches">
+          <div class="swatch" style="background:#8A9E80;"></div>
+          <div class="swatch" style="background:#6E8264;"></div>
+          <div class="swatch" style="background:#527048;"></div>
+          <div class="swatch" style="background:#EDF0E8;"></div>
+        </div>
+        <div class="palette-body">
+          <span class="palette-tag">Trending / Calming</span>
+          <h3>Sage & Muted Green</h3>
+          <p class="palette-desc">Green wardrobes are one of the biggest bedroom trends right now — and for good reason. Sage and muted eucalyptus tones feel calming, natural, and sit beautifully with both neutrals and warmer tones. A bolder choice that still feels restful.</p>
+          <div class="palette-pairings">
+            <strong>Works with walls</strong>
+            White, cream, warm grey, terracotta, blush pink, dusty rose
+          </div>
+          <div class="palette-pairings" style="margin-top:0.6rem;">
+            <strong>Pair with</strong>
+            Brass handles, natural wood, linen textiles, plants, terracotta pots
+          </div>
+          <div class="palette-pairings" style="margin-top:0.6rem;">
+            <strong>Avoid</strong>
+            Cool blue-green (teal) walls — green-on-green works only when the tones are from the same family
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Tonal wall match -->
+      <div class="palette-card">
+        <div class="palette-swatches">
+          <div class="swatch" style="background:#C2B8AC;"></div>
+          <div class="swatch" style="background:#B0A496;"></div>
+          <div class="swatch" style="background:#9C9088;"></div>
+          <div class="swatch" style="background:#887C74;"></div>
+        </div>
+        <div class="palette-body">
+          <span class="palette-tag">Seamless / Architectural</span>
+          <h3>Tonal Wall Match</h3>
+          <p class="palette-desc">Painting or choosing a wardrobe in the same tone as your wall — slightly lighter or darker — makes the wardrobe recede into the architecture of the room. Particularly effective with fitted wardrobes. The result feels calm, considered, and expensive.</p>
+          <div class="palette-pairings">
+            <strong>Works with walls</strong>
+            Any wall colour — the wardrobe matches it directly (e.g., greige wall → greige wardrobe)
+          </div>
+          <div class="palette-pairings" style="margin-top:0.6rem;">
+            <strong>Pair with</strong>
+            Handles in the same finish as other metalwork in the room; bedding and textiles carry the colour accent instead
+          </div>
+          <div class="palette-pairings" style="margin-top:0.6rem;">
+            <strong>Avoid</strong>
+            An exact match — a shade lighter or darker reads as intentional; a dead-on match can look like a mistake
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ LIGHT & ROOM SIZE ════════════════════════════ -->
+<section id="light">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">The light factor</p>
+    <h2>How light changes everything</h2>
+    <p>The same wardrobe finish will look very different in a north-facing bedroom in winter versus a south-facing room in summer. Light is the variable most people forget to account for when choosing colours.</p>
+
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Room situation</th>
+          <th>What this means for colour</th>
+          <th>Recommended approach</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>North-facing / low light</strong></td>
+          <td>Colours appear cooler and duller. White can look grey. Dark colours become very heavy.</td>
+          <td>Warm whites, off-whites, warm woods. Avoid cool greys and dark finishes.</td>
+        </tr>
+        <tr>
+          <td><strong>South-facing / bright</strong></td>
+          <td>Colours are shown at their best. Room can handle bolder or darker choices.</td>
+          <td>Most palettes work. Navy, sage, and dark finishes look their best here.</td>
+        </tr>
+        <tr>
+          <td><strong>East-facing / morning light</strong></td>
+          <td>Warm golden light in mornings, cooler in afternoons. Good light overall.</td>
+          <td>Warm and neutral tones both work. A good candidate for wood finishes.</td>
+        </tr>
+        <tr>
+          <td><strong>West-facing / afternoon light</strong></td>
+          <td>Strong warm light from mid-afternoon. Can make already-warm colours intense.</td>
+          <td>Lean cooler than you think — sage, greige, soft grey will appear warmer by 4pm anyway.</td>
+        </tr>
+        <tr>
+          <td><strong>Small room</strong></td>
+          <td>Dark colours make rooms feel smaller; light colours open them up.</td>
+          <td>White, off-white, or tonal wall match. Avoid navy/charcoal unless the room is at least 12 m².</td>
+        </tr>
+        <tr>
+          <td><strong>Large room</strong></td>
+          <td>Light colours can feel cold or empty; dark colours add warmth and scale.</td>
+          <td>A room over 16 m² can handle bold choices — navy, deep greige, or forest green.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DO / DON'T ════════════════════════════════ -->
+<section id="rules">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">The rules</p>
+    <h2>What works and what doesn't</h2>
+    <p>These are the practical colour rules used by interior designers when specifying wardrobes — distilled into a simple reference.</p>
+
+    <div class="do-dont">
+      <div class="do-card">
+        <h3>✓ Do</h3>
+        <ul>
+          <li>Test a sample in your actual room, in both natural and artificial light</li>
+          <li>Match the wardrobe handles to other metal in the room (taps, light switches, light fittings)</li>
+          <li>Use the wardrobe colour to anchor the room — it's the largest surface, treat it as the base</li>
+          <li>Go slightly lighter than your wall if matching tonally — it reads as intentional</li>
+          <li>Consider the interior colour too — white interiors brighten a dark exterior significantly</li>
+          <li>Think long-term — a wardrobe lasts 10–20 years, so avoid very trend-driven colours</li>
+        </ul>
+      </div>
+      <div class="dont-card">
+        <h3>✗ Don't</h3>
+        <ul>
+          <li>Choose a wardrobe colour based on the product photo alone — lighting in showrooms is always flattering</li>
+          <li>Use a warm-toned finish against a cool-toned wall without testing it first</li>
+          <li>Put a dark wardrobe in a small, low-light room without a plan for how to compensate</li>
+          <li>Match the wardrobe exactly to the floor — it looks like a mistake, not a design choice</li>
+          <li>Overlook the colour of the interior fittings (rails, shelves) — they're visible every time you open the door</li>
+          <li>Forget that white wardrobes yellow slightly over years in direct sunlight</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="decision-box" style="margin-top:2rem;">
+      <h3>Quick decision guide</h3>
+      <ul>
+        <li>Small room, low light → <strong>White or off-white, warm wood</strong></li>
+        <li>Medium room, good light → <strong>Greige, sage, or tonal wall match</strong></li>
+        <li>Large room, great light → <strong>Any palette including navy and charcoal</strong></li>
+        <li>Want it to disappear → <strong>Tonal wall match, 1–2 shades lighter</strong></li>
+        <li>Want it to be a feature → <strong>Bold contrast: dark on light or colour on neutral</strong></li>
+        <li>Unsure, want timeless → <strong>Warm white or natural oak — never goes wrong</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ HANDLES ════════════════════════════════ -->
+<section id="handles">
+  <div class="wrap reveal">
+    <p class="section-eyebrow">The finishing touch</p>
+    <h2>Handle finishes by palette</h2>
+    <p>Handles are a small detail that makes a large difference. They're also one of the easiest things to swap out later if you change your mind. Here's what works with each wardrobe colour family.</p>
+
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Wardrobe colour</th>
+          <th>Best handle finishes</th>
+          <th>Avoid</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>White / off-white</strong></td>
+          <td>Brass, brushed gold, matte black, chrome, satin nickel</td>
+          <td>White-on-white handles (invisible and awkward)</td>
+        </tr>
+        <tr>
+          <td><strong>Warm wood</strong></td>
+          <td>Brass, leather pulls, matte black, bronze</td>
+          <td>Chrome or cool silver (clashes with the warmth)</td>
+        </tr>
+        <tr>
+          <td><strong>Greige / warm grey</strong></td>
+          <td>Brushed nickel, matte black, satin brass</td>
+          <td>Shiny polished chrome (too stark)</td>
+        </tr>
+        <tr>
+          <td><strong>Navy / charcoal</strong></td>
+          <td>Brass, brushed gold, antique brass — warmth contrasts the depth beautifully</td>
+          <td>Black handles on black/charcoal (disappear completely)</td>
+        </tr>
+        <tr>
+          <td><strong>Sage / green</strong></td>
+          <td>Brass, aged brass, terracotta ceramic knobs</td>
+          <td>Chrome or cool nickel (fights the warmth of sage)</td>
+        </tr>
+        <tr>
+          <td><strong>Tonal / wall-matched</strong></td>
+          <td>Same metal as the rest of the room — the handles become the only contrast element</td>
+          <td>Handles that are too decorative — the point of tonal is clean simplicity</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="tip">
+      <strong>Where to find handles separately:</strong> <a href="https://www.hafele.com" target="_blank" rel="noopener">Häfele</a> and <a href="https://www.furniturehandles.co.uk" target="_blank" rel="noopener">Furniture Handles UK</a> carry thousands of options if you want to upgrade after purchase. In the Netherlands, <a href="https://www.formani.nl" target="_blank" rel="noopener">Formani</a> is a premium Dutch hardware brand worth looking at.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ BACK TO MAIN ══════════════════════════════ -->
+<section id="back">
+  <div class="wrap reveal" style="text-align:center; padding-block: 3rem;">
+    <p class="section-eyebrow">Done here?</p>
+    <h2>Back to the main guide</h2>
+    <p style="max-width:480px; margin-inline:auto; margin-bottom:1.8rem;">The colour guide is one part of the full buying decision. Head back to the main guide for dimensions, door types, interior layout, materials, and supplier recommendations.</p>
+    <a href="index.html" style="display:inline-block; background:var(--charcoal); color:var(--linen); text-decoration:none; font-family:var(--mono); font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; padding:0.85rem 2rem; border-radius:5px; transition:background 0.18s; margin:0.3rem;">← Back to the full guide</a>
+    <a href="stores.html" style="display:inline-block; background:transparent; color:var(--walnut); text-decoration:none; font-family:var(--mono); font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; padding:0.85rem 2rem; border-radius:5px; border:1px solid var(--walnut); transition:all 0.18s; margin:0.3rem;">Store finder →</a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ FOOTER ═════════════════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#D6CEC3; font-family:'Playfair Display',serif;">The Wardrobe Guide</strong><br />
+        A practical buyer's reference. No affiliate links. No sponsored content.
+      </div>
+      <div style="text-align:right;">
+        <a href="#top" class="back-top">↑ Back to top</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) { el.target.classList.add('visible'); observer.unobserve(el.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
